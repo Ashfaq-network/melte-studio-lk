@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useLenis } from 'lenis/react'
 import { Sparkle } from './CandleArt'
 
 const links = [
@@ -22,6 +23,7 @@ function BagIcon() {
 export default function Header({ cartCount, onCartOpen }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const lenis = useLenis()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -32,7 +34,22 @@ export default function Header({ cartCount, onCartOpen }) {
 
   const go = (id) => {
     setMenuOpen(false)
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const target = document.getElementById(id)
+    if (!target) return
+    if (lenis) {
+      lenis.scrollTo(target, { offset: -100, duration: 1.2 })
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
+  const toTop = () => {
+    setMenuOpen(false)
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.2 })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
   }
 
   return (
@@ -52,7 +69,7 @@ export default function Header({ cartCount, onCartOpen }) {
           <span className={menuOpen ? 'bar bar-bot open' : 'bar bar-bot'} />
         </button>
 
-        <button className="brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">
+        <button className="brand" onClick={toTop} aria-label="Back to top">
           <span className="brand-mark">✦</span>
           <span className="brand-text">
             <span className="brand-script">Meltè Studio</span>
