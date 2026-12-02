@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { JarCandle, Sparkle, Flower, StarRow } from './CandleArt'
 import Bow from './Bow'
+import { useScrollTo } from '../scroll'
 
 const container = {
   hidden: {},
@@ -13,6 +14,7 @@ const item = {
 }
 
 export default function Hero({ onShop }) {
+  const scrollTo = useScrollTo()
   return (
     <section className="hero" id="home">
       <div className="hero-blob hero-blob-one" data-parallax="8" />
@@ -44,7 +46,7 @@ export default function Hero({ onShop }) {
             </motion.button>
             <motion.button
               className="btn btn-ghost"
-              onClick={() => document.getElementById('scents')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => scrollTo(document.getElementById('scents'))}
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.97 }}
             >
@@ -93,7 +95,7 @@ export default function Hero({ onShop }) {
         </motion.div>
       </div>
 
-      <button className="scroll-cue" onClick={() => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })} aria-label="Scroll to shop">
+      <button className="scroll-cue" onClick={() => scrollTo(document.getElementById('shop'))} aria-label="Scroll to shop">
         <span>scroll to explore</span>
         <span className="scroll-line" />
       </button>

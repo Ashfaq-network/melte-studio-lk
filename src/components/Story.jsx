@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion'
 import { JarCandle, Sparkle, Flower } from './CandleArt'
+import { useScrollTo } from '../scroll'
 
 export default function Story() {
+  const scrollTo = useScrollTo()
   return (
     <section className="story-section section" id="story">
       <div className="story-inner">
@@ -52,7 +54,7 @@ export default function Story() {
             <div><strong>12</strong><span>dreamy scents</span></div>
             <div><strong>5★</strong><span>average rating</span></div>
           </div>
-          <button className="btn btn-primary" onClick={() => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })}>
+          <button className="btn btn-primary" onClick={() => scrollTo(document.getElementById('shop'))}>
             Explore the collection
           </button>
         </motion.div>

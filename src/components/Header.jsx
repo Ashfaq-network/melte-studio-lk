@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useLenis } from 'lenis/react'
 import { Sparkle } from './CandleArt'
+import { useScrollTo } from '../scroll'
 
 const links = [
   { id: 'shop', label: 'Shop' },
@@ -23,7 +23,8 @@ function BagIcon() {
 export default function Header({ cartCount, onCartOpen }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const lenis = useLenis()
+  const pendingTarget = useRef(null)
+  const scrollTo = useScrollTo()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -33,23 +34,19 @@ export default function Header({ cartCount, onCartOpen }) {
   }, [])
 
   const go = (id) => {
-    setMenuOpen(false)
     const target = document.getElementById(id)
     if (!target) return
-    if (lenis) {
-      lenis.scrollTo(target, { offset: -100, duration: 1.2 })
+    if (menuOpen) {
+      pendingTarget.current = target
+      setMenuOpen(false)
     } else {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      scrollTo(target)
     }
   }
 
   const toTop = () => {
     setMenuOpen(false)
-    if (lenis) {
-      lenis.scrollTo(0, { duration: 1.2 })
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
+    scrollTo(0, { offset: 0 })
   }
 
   return (
@@ -92,7 +89,13 @@ export default function Header({ cartCount, onCartOpen }) {
         </div>
       </div>
 
-      <AnimatePresence>
+      <AnimatePresence
+        onExitComplete={() => {
+          const target = pendingTarget.current
+          pendingTarget.current = null
+          if (target) scrollTo(target)
+        }}
+      >
         {menuOpen && (
           <motion.nav
             className="mobile-nav"

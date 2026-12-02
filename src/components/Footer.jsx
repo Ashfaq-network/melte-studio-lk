@@ -1,8 +1,17 @@
+import { useScrollTo } from '../scroll'
+
 function Social({ label }) {
   return <a className="social" href="#" onClick={(e) => e.preventDefault()} aria-label={label}>{label}</a>
 }
 
 export default function Footer() {
+  const scrollTo = useScrollTo()
+
+  const go = (id) => (event) => {
+    event.preventDefault()
+    scrollTo(document.getElementById(id))
+  }
+
   return (
     <footer className="footer">
       <div className="footer-inner">
@@ -19,24 +28,24 @@ export default function Footer() {
 
         <div className="footer-col">
           <h4>Shop</h4>
-          <a href="#shop" onClick={(e) => e.preventDefault()}>All candles</a>
-          <a href="#shop" onClick={(e) => e.preventDefault()}>Bestsellers</a>
-          <a href="#shop" onClick={(e) => e.preventDefault()}>Gift sets</a>
-          <a href="#shop" onClick={(e) => e.preventDefault()}>New arrivals</a>
+          <a href="#shop" onClick={go('shop')}>All candles</a>
+          <a href="#shop" onClick={go('shop')}>Bestsellers</a>
+          <a href="#shop" onClick={go('shop')}>Gift sets</a>
+          <a href="#shop" onClick={go('shop')}>New arrivals</a>
         </div>
 
         <div className="footer-col">
           <h4>About</h4>
-          <a href="#story" onClick={(e) => e.preventDefault()}>Our story</a>
-          <a href="#moodboard" onClick={(e) => e.preventDefault()}>Moodboard</a>
-          <a href="#scents" onClick={(e) => e.preventDefault()}>Find your scent</a>
-          <a href="#reviews" onClick={(e) => e.preventDefault()}>Reviews</a>
-          <a href="#contact" onClick={(e) => e.preventDefault()}>Contact us</a>
+          <a href="#story" onClick={go('story')}>Our story</a>
+          <a href="#moodboard" onClick={go('moodboard')}>Moodboard</a>
+          <a href="#scents" onClick={go('scents')}>Find your scent</a>
+          <a href="#reviews" onClick={go('reviews')}>Reviews</a>
+          <a href="#contact" onClick={go('contact')}>Contact us</a>
         </div>
 
         <div className="footer-col footer-contact">
           <h4>Say hello</h4>
-          <p>hello@meltestudio.lk</p>
+          <p><a href="mailto:hello@meltestudio.lk">hello@meltestudio.lk</a></p>
           <p>Mon–Fri, 9am–5pm</p>
           <span className="footer-heart">Made with ♡ in small batches</span>
         </div>

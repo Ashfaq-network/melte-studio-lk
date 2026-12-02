@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ReactLenis } from 'lenis/react'
+import { ReactLenis, useLenis } from 'lenis/react'
 import { HashRouter, useLocation, useNavigate } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -19,6 +19,7 @@ import CartDrawer from './components/CartDrawer'
 import ProductModal from './components/ProductModal'
 import Checkout from './components/Checkout'
 import { products } from './data'
+import { useScrollTo } from './scroll'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -27,6 +28,8 @@ function StoreApp() {
   const toastTimer = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
+  const lenis = useLenis()
+  const scrollTo = useScrollTo()
   const [cart, setCart] = useState([])
   const [cartOpen, setCartOpen] = useState(false)
   const [toast, setToast] = useState('')
@@ -61,6 +64,16 @@ function StoreApp() {
   }, [])
 
   useEffect(() => () => clearTimeout(toastTimer.current), [])
+
+  useEffect(() => {
+    if (!lenis) return
+    if (cartOpen || activeProduct || checkoutOpen) {
+      lenis.stop()
+    } else {
+      lenis.start()
+    }
+    return () => lenis.start()
+  }, [lenis, cartOpen, activeProduct, checkoutOpen])
 
   const showToast = useCallback((message) => {
     setToast(message)
@@ -102,7 +115,7 @@ function StoreApp() {
     <div className="candle-site" ref={rootRef}>
       <Header cartCount={cartCount} onCartOpen={() => setCartOpen(true)} />
       <main>
-        <Hero onShop={() => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })} />
+        <Hero onShop={() => scrollTo(document.getElementById('shop'))} />
         <Marquee />
         <Moodboard />
         <Shop onAdd={addToCart} onView={openProduct} />

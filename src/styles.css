@@ -2048,6 +2048,13 @@ h4 {
   transform: translate(-50%, 0);
 }
 
+@media (hover: none) {
+  .quick-view {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
 /* ===== PRODUCT MODAL ===== */
 .modal-backdrop {
   position: fixed;
@@ -2583,10 +2590,6 @@ h4 {
     width: min(100%, 400px);
   }
 
-  .float-badge {
-    transform: scale(0.9);
-  }
-
   .badge-top { left: -2%; }
   .badge-bottom { right: -2%; }
 }
@@ -2716,7 +2719,6 @@ h4 {
 
   .float-badge {
     padding: 8px 11px 8px 8px;
-    transform: scale(0.8);
   }
 
   .badge-top { top: 8%; left: -5%; }
@@ -2971,6 +2973,53 @@ h4 {
     width: 70px;
     top: -6px;
     right: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .announcement {
+    gap: 5px;
+    font-size: 7px;
+    letter-spacing: 0.1em;
+  }
+
+  .announcement-sparkle {
+    display: none;
+  }
+
+  .header-inner {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-script {
+    font-size: 20px;
+  }
+
+  .brand-sub {
+    font-size: 7px;
+    letter-spacing: 0.22em;
+  }
+
+  .header-actions {
+    gap: 10px;
+  }
+
+  .hero h1 {
+    font-size: 2.45rem;
+  }
+
+  .hero-inner {
+    padding: 0 16px;
   }
 }
 
